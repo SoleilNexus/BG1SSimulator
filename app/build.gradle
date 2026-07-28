@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'com.capa.bg1simulator'
+    namespace 'com.capa.bg1ssimulator'
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.capa.bg1simulator"
+        applicationId "com.capa.bg1ssimulator"
         minSdk 23
         targetSdk 36
         versionCode 1

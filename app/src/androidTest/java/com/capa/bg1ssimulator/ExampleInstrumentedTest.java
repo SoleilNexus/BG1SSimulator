@@ -1,4 +1,4 @@
-package com.capa.bg1simulator;
+package com.capa.bg1ssimulator;
 
 import android.content.Context;
 
@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
     public void useAppContext() {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertEquals("com.capa.bg1simulator", appContext.getPackageName());
+        assertEquals("com.capa.bg1ssimulator", appContext.getPackageName());
     }
 }

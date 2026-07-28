@@ -1,4 +1,4 @@
-package com.capa.bg1simulator;
+package com.capa.bg1ssimulator;
 
 import org.junit.Test;
 
