@@ -15,6 +15,7 @@ import android.bluetooth.le.AdvertiseCallback;
 import android.bluetooth.le.AdvertiseData;
 import android.bluetooth.le.AdvertiseSettings;
 import android.bluetooth.le.BluetoothLeAdvertiser;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -39,6 +40,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "BG1SSimulator";
     private static final int REQUEST_PERMISSIONS = 1;
+    private static final int REQUEST_ENABLE_BLUETOOTH = 2;
 
     private BluetoothManager bluetoothManager;
     private BluetoothAdapter bluetoothAdapter;
@@ -114,11 +116,39 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_ENABLE_BLUETOOTH) {
+            if (resultCode == RESULT_OK) {
+                // 用戶開啟了藍牙，重新啟動
+                startServerAndAdvertising();
+            } else {
+                Toast.makeText(this, "必須開啟藍牙才能使用", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
     // ================== 啟動伺服器與廣播 ==================
 
     private void startServerAndAdvertising() {
+        // 檢查藍牙是否可用
+        if (bluetoothAdapter == null) {
+            Toast.makeText(this, "此裝置不支援藍牙", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        // 檢查藍牙是否已開啟
         if (!bluetoothAdapter.isEnabled()) {
-            Toast.makeText(this, "請先開啟藍牙", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "請先開啟藍牙", Toast.LENGTH_LONG).show();
+            Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
+            startActivityForResult(enableBtIntent, REQUEST_ENABLE_BLUETOOTH);
+            return;
+        }
+
+        // 檢查是否支援 BLE 外設模式
+        if (!bluetoothAdapter.isMultipleAdvertisementSupported()) {
+            Toast.makeText(this, "此裝置不支援 BLE 廣播", Toast.LENGTH_LONG).show();
             return;
         }
 
